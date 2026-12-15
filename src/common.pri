@@ -9,6 +9,9 @@ CONFIG += c++17 warn_on
 CONFIG -= debug_and_release debug_and_release_target
 
 QMAKE_CXXFLAGS += -Wextra -Wpedantic
+# Qt 6.12 headers use "= delete(message)" (C++26), which clang reports as an
+# extension in C++17 mode with -Wpedantic.
+wasm: QMAKE_CXXFLAGS += -Wno-c++26-extensions
 
 DEFINES += \
     QT_NO_CAST_FROM_ASCII \
