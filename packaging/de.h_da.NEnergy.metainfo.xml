@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Peter Altenbernd <peter.altenbernd@h-da.de>
+  SPDX-License-Identifier: CC0-1.0
+-->
+<component type="desktop-application">
+  <id>de.h_da.NEnergy</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>NEnergy</name>
+  <summary>Simulate a neighbourhood energy grid</summary>
+  <summary xml:lang="de">Ein Nachbarschafts-Stromnetz simulieren</summary>
+
+  <developer id="de.h-da">
+    <name>Peter Altenbernd</name>
+  </developer>
+  <update_contact>peter.altenbernd@h-da.de</update_contact>
+
+  <description>
+    <p>
+      NEnergy (Neighbourhood Energy) simulates a local energy grid over a whole year.
+      Houses with solar panels sell their surplus to their neighbours, houses without
+      solar panels buy cheaper energy from the shared grid instead of relying only on
+      an external provider.
+    </p>
+    <p xml:lang="de">
+      NEnergy (Neighbourhood Energy) simuliert ein lokales Stromnetz über ein ganzes Jahr.
+      Häuser mit Solaranlage verkaufen ihren Überschuss an die Nachbarschaft, Häuser ohne
+      Solaranlage beziehen günstigeren Strom aus dem gemeinsamen Netz, statt nur auf einen
+      externen Anbieter angewiesen zu sein.
+    </p>
+    <p>Features:</p>
+    <p xml:lang="de">Funktionen:</p>
+    <ul>
+      <li>Interactive map: click on houses to add them to or remove them from the grid</li>
+      <li xml:lang="de">Interaktive Karte: Häuser per Klick zum Netz hinzufügen oder daraus entfernen</li>
+      <li>Daily generation, consumption, net flow and dynamic grid prices based on real weather data</li>
+      <li xml:lang="de">Tägliche Erzeugung, Verbrauch, Netto-Fluss und dynamische Netzpreise auf Basis realer Wetterdaten</li>
+      <li>Yearly gains of sellers and savings of buyers</li>
+      <li xml:lang="de">Jährliche Gewinne der Verkäufer und Ersparnisse der Käufer</li>
+      <li>Adjustable calculation parameters and house equipment</li>
+      <li xml:lang="de">Einstellbare Rechenparameter und Hausausstattung</li>
+      <li>Optional desktop notifications and a zoomable view</li>
+      <li xml:lang="de">Optionale Desktop-Benachrichtigungen und eine zoombare Ansicht</li>
+    </ul>
+  </description>
+
+  <url type="homepage">https://h-da.de/</url>
+
+  <launchable type="desktop-id">de.h_da.NEnergy.desktop</launchable>
+  <icon type="stock">nenergy</icon>
+
+  <categories>
+    <category>Education</category>
+    <category>Engineering</category>
+  </categories>
+
+  <keywords>
+    <keyword>energy</keyword>
+    <keyword>solar</keyword>
+    <keyword>photovoltaics</keyword>
+    <keyword>grid</keyword>
+    <keyword>simulation</keyword>
+    <keyword xml:lang="de">Energie</keyword>
+    <keyword xml:lang="de">Photovoltaik</keyword>
+    <keyword xml:lang="de">Stromnetz</keyword>
+  </keywords>
+
+  <provides>
+    <binary>nenergy</binary>
+  </provides>
+
+  <translation type="qt">nenergy</translation>
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="1.4.0" date="2026-12-15">
+      <description>
+        <p>NEnergy also runs in the web browser (WebAssembly); settings files are loaded and saved through the browser there.</p>
+        <p xml:lang="de">NEnergy läuft auch im Webbrowser (WebAssembly); Einstellungsdateien werden dort über den Browser geladen und gespeichert.</p>
+      </description>
+    </release>
+    <release version="1.3.0" date="2026-12-14">
+      <description>
+        <p>Settings are loaded from and saved to settings files (JSON): a file dialog at start-up (default settings without a file), a save dialog when leaving, and load and save buttons in the settings. The simulation starts with the play button.</p>
+        <p xml:lang="de">Einstellungen werden aus Einstellungsdateien (JSON) geladen und darin gespeichert: Dateidialog beim Start (ohne Datei gelten Standard-Einstellungen), Speichern-Dialog beim Beenden sowie Laden- und Speichern-Buttons in den Einstellungen. Die Simulation startet über den Play-Button.</p>
+      </description>
+    </release>
+    <release version="1.2.0" date="2026-12-14">
+      <description>
+        <p>Surplus solar energy is paid with the EEG feed-in tariff (adjustable per house); energy sold to the neighbourhood uses the global grid price.</p>
+        <p>Peak power, roof tilt and orientation (eight compass directions) can be set per house; they scale the solar generation as a yield factor in percent.</p>
+        <p>Settings are stored as JSON; existing settings are taken over.</p>
+        <p xml:lang="de">Überschüssiger Solarstrom wird mit der EEG-Einspeisevergütung bezahlt (je Haus einstellbar); Strom an die Nachbarschaft wird zum globalen Nachbarschaftspreis verkauft.</p>
+        <p xml:lang="de">Peak-Leistung, Dachneigung und Ausrichtung (acht Himmelsrichtungen) sind je Haus einstellbar und skalieren die Solarerzeugung als prozentualer Ertragsfaktor.</p>
+        <p xml:lang="de">Die Einstellungen werden als JSON gespeichert; vorhandene Einstellungen werden übernommen.</p>
+      </description>
+    </release>
+    <release version="1.1.0" date="2026-12-14">
+      <description>
+        <p>Shows the simulated year and supports individual provider and selling prices per house.</p>
+        <p xml:lang="de">Zeigt das simulierte Jahr und unterstützt eigene Anbieter- und Verkaufspreise je Haus.</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2026-12-07">
+      <description>
+        <p>First release of the Qt desktop version.</p>
+        <p xml:lang="de">Erste Version der Qt-Desktop-Anwendung.</p>
+      </description>
+    </release>
+  </releases>
+</component>

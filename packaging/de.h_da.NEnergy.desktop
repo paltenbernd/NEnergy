@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=NEnergy
+Name[de]=NEnergy
+GenericName=Neighbourhood Energy Simulation
+GenericName[de]=Nachbarschafts-Energiesimulation
+Comment=Simulate a neighbourhood energy grid with solar panels and dynamic prices
+Comment[de]=Simulation eines Nachbarschafts-Stromnetzes mit Solaranlagen und dynamischen Preisen
+Exec=nenergy
+Icon=/usr/share/icons/hicolor/256x256/apps/nenergy.png
+Terminal=false
+StartupNotify=true
+StartupWMClass=nenergy
+SingleMainWindow=true
+Categories=Education;Engineering;Qt;
+Keywords=energy;solar;photovoltaics;grid;neighbourhood;neighborhood;simulation;
+Keywords[de]=Energie;Solar;Photovoltaik;Stromnetz;Nachbarschaft;Simulation;
+X-GNOME-UsesNotifications=true
+X-KDE-StartupNotify=true

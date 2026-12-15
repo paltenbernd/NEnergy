@@ -1,0 +1,209 @@
+[
+    {
+        "id": "1",
+        "solar_p": 1,
+        "people": 6,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "3",
+        "solar_p": 1,
+        "people": 6,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "5",
+        "solar_p": 1,
+        "people": 3,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "7",
+        "solar_p": 1,
+        "people": 2,
+        "heat_pump": 0,
+        "ev": 2,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "9",
+        "solar_p": 0,
+        "people": 2,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "11",
+        "solar_p": 0,
+        "people": 8,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "15",
+        "solar_p": 1,
+        "people": 12,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "20B",
+        "solar_p": 0,
+        "people": 2,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "20A",
+        "solar_p": 0,
+        "people": 1,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "20",
+        "solar_p": 0,
+        "people": 3,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "18",
+        "solar_p": 0,
+        "people": 2,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "16",
+        "solar_p": 0,
+        "people": 2,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "14",
+        "solar_p": 0,
+        "people": 3,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "10",
+        "solar_p": 0,
+        "people": 3,
+        "heat_pump": 1,
+        "ev": 1,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "8",
+        "solar_p": 1,
+        "people": 3,
+        "heat_pump": 0,
+        "ev": 1,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "6",
+        "solar_p": 0,
+        "people": 3,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "4",
+        "solar_p": 1,
+        "people": 4,
+        "heat_pump": 1,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "2",
+        "solar_p": 0,
+        "people": 2,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "17",
+        "solar_p": 0,
+        "people": 4,
+        "heat_pump": 1,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "19",
+        "solar_p": 0,
+        "people": 4,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "21",
+        "solar_p": 0,
+        "people": 4,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "25",
+        "solar_p": 0,
+        "people": 6,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    },
+    {
+        "id": "27",
+        "solar_p": 0,
+        "people": 2,
+        "heat_pump": 0,
+        "ev": 0,
+        "roof_tilt": 30,
+        "orientation": "S"
+    }
+]

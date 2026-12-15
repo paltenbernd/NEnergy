@@ -1,0 +1,166 @@
+# Baut NEnergy fuer Linux (mit Unit-Tests und DEB) und fuer das Web (WebAssembly).
+# Ergebnisse stehen nach jedem Lauf unter "Actions" -> Lauf -> "Artifacts" zum Download.
+#
+# Neue Version veroeffentlichen (GitHub-Release, ohne Anmeldung abrufbar), wahlweise:
+#   - im Browser: Actions -> Build -> "Run workflow" -> Haken bei "Release" -> Run
+#     (Tag v<NENERGY_VERSION> aus src/common.pri wird automatisch angelegt)
+#   - per Git:    git tag v1.4.0 && git push origin v1.4.0
+# Die Version muss zu NENERGY_VERSION in src/common.pri passen.
+
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "GitHub-Release fuer die Version aus src/common.pri veroeffentlichen"
+        type: boolean
+        default: false
+
+env:
+  QT_VERSION: "6.12.1"
+  EMSDK_VERSION: "5.0.5"     # muss zur Qt-Version passen (Qt-Doku "Qt for WebAssembly")
+
+jobs:
+  linux:
+    name: Linux (Tests + DEB)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Abhaengigkeiten installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential qmake6 qt6-base-dev qt6-base-dev-tools qt6-l10n-tools \
+            qt6-tools-dev-tools libqt6sql6-sqlite dpkg-dev lintian
+
+      - name: Bauen, testen, DEB erzeugen
+        run: ./packaging/build-deb.sh
+
+      - name: lintian
+        run: lintian --tag-display-limit 0 build/*.deb
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nenergy-deb
+          path: build/*.deb
+
+  wasm:
+    name: WebAssembly
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Qt fuer WebAssembly installieren (aqtinstall)
+        run: |
+          pip install aqtinstall
+          aqt list-qt all_os wasm --arch "$QT_VERSION" || true
+          # --autodesktop installiert das passende Desktop-Qt fuer die Host-Werkzeuge mit
+          aqt install-qt all_os wasm "$QT_VERSION" wasm_singlethread --autodesktop -O "$HOME/Qt"
+          ls "$HOME/Qt/$QT_VERSION"
+
+      - name: Emscripten-Cache
+        uses: actions/cache@v4
+        with:
+          path: ~/emsdk
+          key: emsdk-${{ env.EMSDK_VERSION }}
+
+      - name: Emscripten installieren
+        run: |
+          [ -d "$HOME/emsdk" ] || git clone --depth 1 https://github.com/emscripten-core/emsdk.git "$HOME/emsdk"
+          cd "$HOME/emsdk"
+          ./emsdk install "$EMSDK_VERSION"
+          ./emsdk activate "$EMSDK_VERSION"
+
+      - name: Web-Version bauen
+        run: |
+          source "$HOME/emsdk/emsdk_env.sh"
+          QT_WASM="$HOME/Qt/$QT_VERSION/wasm_singlethread" ./packaging/build-wasm.sh
+
+      - name: Rauchtest im Browser (Headless-Chromium)
+        run: |
+          pip install playwright pillow
+          python -m playwright install --with-deps chromium
+          python packaging/smoke-test-wasm.py build/wasm build/wasm-screenshot.png
+          # Screenshot zur Diagnose auch im Log (base64-PNG)
+          echo "::group::Screenshot (base64)"
+          base64 -w0 build/wasm-screenshot.png; echo
+          echo "::endgroup::"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nenergy-web
+          path: |
+            build/nenergy-web-*.tar.gz
+            packaging/nginx-nenergy.conf
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nenergy-web-screenshot
+          path: build/wasm-screenshot.png
+          if-no-files-found: ignore
+
+  release:
+    name: Release
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release)
+    needs: [linux, wasm]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag bestimmen und pruefen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(sed -n 's/^NENERGY_VERSION *= *//p' src/common.pri | tr -d '[:space:]')"
+          TAG="v${VERSION}"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "${TAG}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} passt nicht zu NENERGY_VERSION=${VERSION} in src/common.pri"; exit 1
+          fi
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            echo "Release ${TAG} gibt es schon - vorher NENERGY_VERSION in src/common.pri erhoehen"; exit 1
+          fi
+          echo "TAG=${TAG}" >> "$GITHUB_ENV"
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Dateien mit festen Namen bereitstellen
+        run: |
+          mkdir -p release
+          cp "$(find dist/nenergy-web -name 'nenergy-web-*.tar.gz')" release/nenergy-web.tar.gz
+          cp "$(find dist/nenergy-web -name 'nginx-nenergy.conf')"  release/nginx-nenergy.conf
+          cp dist/nenergy-deb/*.deb release/
+          ls -la release
+
+      - name: GitHub-Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<EOF
+          NEnergy ${TAG}
+
+          **Web-Version auf den Server holen:**
+          \`\`\`
+          curl -LO https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/nenergy-web.tar.gz
+          sudo tar -C /var/www/nenergy -xzf nenergy-web.tar.gz
+          \`\`\`
+
+          **Linux:** \`nenergy_*.deb\`
+          EOF
+          # --target: legt den Tag beim Start ueber "Run workflow" auf genau diesem Commit an
+          gh release create "${TAG}" release/* --target "${GITHUB_SHA}" \
+            --title "NEnergy ${TAG}" --notes-file notes.md

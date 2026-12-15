@@ -1,0 +1,72 @@
+nenergy (1.4.0) unstable; urgency=medium
+
+  * Web version (WebAssembly): packaging/build-wasm.sh builds it with Qt for
+    WebAssembly and Emscripten, packaging/nginx-nenergy.conf serves it,
+    packaging/smoke-test-wasm.py checks it in a headless Chromium.
+  * In the browser settings files are loaded with the browser's file dialog
+    and saved as a download; questions do not block; unsaved settings make
+    the browser ask before the page is left; preferences are kept in
+    localStorage. No single instance and no D-Bus in the browser.
+  * CONFIG+=web_ui builds the web user interface on the desktop.
+  * GitHub Actions workflow: Linux build with tests and DEB, web build with
+    smoke test, releases on request.
+
+ -- Peter Altenbernd <peter.altenbernd@h-da.de>  Tue, 15 Dec 2026 17:00:00 +0100
+
+nenergy (1.3.0) unstable; urgency=medium
+
+  * Settings files (JSON) with calculation parameters, houses (equipment,
+    prices, solar system, grid membership), notifications and the simulated
+    year. At start-up a file dialog asks for a settings file; without one the
+    default settings apply.
+  * The simulation no longer starts automatically; the introduction is no
+    longer shown at start-up and only explains the program (Help menu).
+  * Leaving the application offers to save the settings.
+  * "File -> Load Settings..." (Ctrl+O), "File -> Save Settings..." (Ctrl+S);
+    the advanced settings get the buttons "Load...", "Save..." and "Apply".
+  * The window title shows the settings file and marks unsaved changes.
+  * ~/.config/NEnergy/NEnergy.json only keeps program preferences; houses are
+    kept in memory during a session instead of houses.db.
+
+ -- Peter Altenbernd <peter.altenbernd@h-da.de>  Mon, 14 Dec 2026 19:00:00 +0100
+
+nenergy (1.2.0) unstable; urgency=medium
+
+  * Energy sold to the neighbourhood is always paid with the global grid
+    seller price; the per-house selling price of 1.1.0 is removed.
+  * New EEG feed-in tariff: surplus solar energy that the neighbourhood does
+    not buy is fed into the public grid and paid with the feed-in tariff.
+    Global default 7.70 ct/kWh (partial feed-in, up to 10 kWp, commissioned
+    from 1 August 2026), adjustable per house.
+  * Wrapped tooltips with default value and range for all calculation
+    parameters; tooltips with formulas for the parameter groups.
+  * Solar system per house: peak power (empty = global default), roof tilt
+    0-90 degrees and orientation in eight compass directions. Tilt and
+    orientation give a yield factor in percent (south, 30 degrees = 100 %)
+    that scales the generation in all calculations.
+  * Settings are stored as JSON (~/.config/NEnergy/NEnergy.json) behind an
+    exchangeable storage interface, as preparation for a web build
+    (WebAssembly). The INI file NEnergy.conf is taken over on the first start.
+  * The version is generated as version.h, so incremental builds pick up a
+    new version number.
+
+ -- Peter Altenbernd <peter.altenbernd@h-da.de>  Mon, 14 Dec 2026 16:00:00 +0100
+
+nenergy (1.1.0) unstable; urgency=medium
+
+  * Show the simulated year (time line, house cards, notifications); the
+    playback continues with the next year after December 31st.
+  * Individual provider price per house; the former global price is the
+    default.
+  * Individual selling price for solar energy per house; the dynamic grid
+    seller price is the default.
+  * Explanatory hints while no house or no buyer/seller pair is in the grid.
+
+ -- Peter Altenbernd <peter.altenbernd@h-da.de>  Mon, 14 Dec 2026 13:30:00 +0100
+
+nenergy (1.0.0) unstable; urgency=medium
+
+  * First release of the Qt 6 desktop version of the
+    "Neighborhood Energy Grid Simulation".
+
+ -- Peter Altenbernd <peter.altenbernd@h-da.de>  Mon, 07 Dec 2026 12:00:00 +0100

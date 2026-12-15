@@ -1,0 +1,43 @@
+<!DOCTYPE RCC>
+<!--
+  SPDX-FileCopyrightText: 2026 Peter Altenbernd <peter.altenbernd@h-da.de>
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<RCC version="1.0">
+    <qresource prefix="/icons">
+        <file alias="nenergy.svg">icons/nenergy.svg</file>
+        <file alias="nenergy-16.png">icons/nenergy-16.png</file>
+        <file alias="nenergy-22.png">icons/nenergy-22.png</file>
+        <file alias="nenergy-24.png">icons/nenergy-24.png</file>
+        <file alias="nenergy-32.png">icons/nenergy-32.png</file>
+        <file alias="nenergy-48.png">icons/nenergy-48.png</file>
+        <file alias="nenergy-64.png">icons/nenergy-64.png</file>
+        <file alias="nenergy-128.png">icons/nenergy-128.png</file>
+        <file alias="nenergy-256.png">icons/nenergy-256.png</file>
+        <file alias="nenergy-512.png">icons/nenergy-512.png</file>
+    </qresource>
+    <qresource prefix="/images">
+        <file alias="above.png">images/above.png</file>
+        <file alias="above_green.png">images/above_green.png</file>
+        <file alias="below.png">images/below.png</file>
+        <file alias="below_red.png">images/below_red.png</file>
+        <file alias="calendar.png">images/calendar.png</file>
+        <file alias="consumption.png">images/consumption.png</file>
+        <file alias="eVehicle.png">images/eVehicle.png</file>
+        <file alias="euro.png">images/euro.png</file>
+        <file alias="generation.png">images/generation.png</file>
+        <file alias="heatPump.png">images/heatPumpIcon.png</file>
+        <file alias="pause.png">images/pause.png</file>
+        <file alias="people.png">images/people.png</file>
+        <file alias="play.png">images/play.png</file>
+        <file alias="setting.png">images/setting.png</file>
+        <file alias="solarpanel.png">images/solarpanel.png</file>
+    </qresource>
+    <qresource prefix="/data">
+        <file alias="avg_daily_data.json">data/avg_daily_data.json</file>
+        <file alias="houses.json">data/houses.json</file>
+    </qresource>
+    <qresource prefix="/licenses">
+        <file alias="GPL-3.0-or-later.txt">licenses/GPL-3.0-or-later.txt</file>
+    </qresource>
+</RCC>

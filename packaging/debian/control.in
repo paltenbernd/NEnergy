@@ -1,0 +1,19 @@
+Package: nenergy
+Version: @VERSION@
+Architecture: @ARCH@
+Maintainer: Peter Altenbernd <peter.altenbernd@h-da.de>
+Installed-Size: @SIZE@
+Depends: @DEPENDS@
+Recommends: qt6-wayland, qt6-translations-l10n
+Section: science
+Priority: optional
+Homepage: https://h-da.de/
+Description: simulation of a neighbourhood energy grid
+ NEnergy (Neighbourhood Energy) simulates a local energy grid over a whole
+ year. Houses with solar panels sell their surplus to their neighbours,
+ houses without solar panels buy cheaper energy from the shared grid.
+ .
+ The application shows daily generation, consumption, net flow and dynamic
+ grid prices based on real weather data on an interactive map, computes the
+ yearly gains and savings, offers desktop notifications and a zoomable view.
+ The user interface follows the desktop language (English, German).
